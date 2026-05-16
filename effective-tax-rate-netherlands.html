@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Effective Tax Rate Netherlands Calculator | Katashov Tax</title><meta content="Effective tax rate calculator for the Netherlands: compare employee income, ZZP, ZZP starter and BV + DGA taxation with deductions." name="description"/><meta content="index, follow" name="robots"/><link href="https://katashovtax.nl/effective-tax-rate-netherlands.html" rel="canonical"/><link href="https://katashovtax.nl/effektivnaya-nalogovaya-stavka-niderlandy.html" hreflang="ru" rel="alternate"/><link href="https://katashovtax.nl/effective-tax-rate-netherlands.html" hreflang="en" rel="alternate"/><link href="https://katashovtax.nl/effective-tax-rate-netherlands.html" hreflang="x-default" rel="alternate"/><meta content="website" property="og:type"/><meta content="Katashov Tax" property="og:site_name"/><meta content="Effective Tax Rate Netherlands Calculator | Katashov Tax" property="og:title"/><meta content="Effective tax rate calculator for the Netherlands: compare employee income, ZZP, ZZP starter and BV + DGA taxation with deductions." property="og:description"/><meta content="https://katashovtax.nl/effective-tax-rate-netherlands.html" property="og:url"/><meta content="https://katashovtax.nl/assets/hero-bg-fallback.jpg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="Effective Tax Rate Netherlands Calculator | Katashov Tax" name="twitter:title"/><meta content="Effective tax rate calculator for the Netherlands: compare employee income, ZZP, ZZP starter and BV + DGA taxation with deductions." name="twitter:description"/><meta content="https://katashovtax.nl/assets/hero-bg-fallback.jpg" name="twitter:image"/>
+
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --blue: #0b2545;
+      --blue-mid: #0f3460;
+      --gold: #c8a951;
+      --gold-light: #dfc476;
+      --gold-dark: #8f6a27;
+      --border: #e5e5e0;
+      --soft: #f8f8f6;
+      --text: #333333;
+      --muted: #666666;
+      --muted-light: #999999;
+      --white: #ffffff;
+      --warning-bg: #fbf5e5;
+      --warning-border: #e3d4a7;
+      --warning-text: #725b20;
+      --ok-bg: #ecfdf5;
+      --ok-border: #bbf7d0;
+      --ok-text: #047857;
+      --bad-bg: #fef2f2;
+      --bad-border: #fecaca;
+      --bad-text: #991b1b;
+      --shadow: 0 16px 40px rgba(11, 37, 69, 0.06);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; max-width: 100%; overflow-x: hidden; }
+    body {
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--text);
+      background: #fff;
+      font-variant-ligatures: none;
+      -webkit-font-feature-settings: "liga" 0, "clig" 0;
+      font-feature-settings: "liga" 0, "clig" 0;
+    }
+    button, input, select, textarea { font: inherit; }
+    body, button, input, select, textarea, svg text {
+      font-variant-ligatures: none;
+      -webkit-font-feature-settings: "liga" 0, "clig" 0;
+      font-feature-settings: "liga" 0, "clig" 0;
+    }
+    button { cursor: pointer; }
+    .header-line { height: 3px; background: var(--blue); }
+    .header, .site-header { background: #d0d0cd; border-bottom: none; position: sticky; top: 0; z-index: 100; }
+    .header-inner { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .header-left { display: flex; align-items: center; gap: 1rem; }
+    .logo-block { display: flex; align-items: center; gap: 0.8rem; text-decoration: none; }
+    .logo-text { line-height: 1.15; }
+    .logo-k { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; color: var(--blue); letter-spacing: 0.28em; display: block; }
+    .logo-t { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; color: var(--blue); letter-spacing: 0.32em; display: block; text-align: right; }
+    .logo-sep { width: 1px; height: 34px; background: var(--blue); opacity: 0.35; }
+    .logo-sub { font-size: 0.95rem; color: var(--blue); line-height: 1.35; font-weight: 400; }
+    .lang-select { margin-left: 1rem; padding: 0.25rem 0.5rem; border: 1px solid rgba(11,37,69,0.2); font-family: var(--sans); font-size: 0.78rem; color: var(--blue); background: transparent; cursor: pointer; outline: none; }
+    .header-nav { display: flex; gap: 2.5rem; list-style: none; margin: 0; padding: 0; }
+    .header-nav a { color: var(--blue); text-decoration: none; font-family: var(--sans); font-size: 0.88rem; font-weight: 400; letter-spacing: 0.02em; transition: opacity 0.3s; position: relative; }
+    .header-nav a:hover { opacity: 0.6; }
+    .header-nav a.active { font-weight: 600; }
+    .burger { display: none; background: none; border: none; cursor: pointer; width: 24px; height: 16px; position: relative; z-index: 110; padding: 0; }
+    .burger span { display: block; width: 100%; height: 1.5px; background: var(--blue); position: absolute; left: 0; transition: 0.3s; }
+    .burger span:nth-child(1) { top: 0; }
+    .burger span:nth-child(2) { top: 7px; }
+    .burger span:nth-child(3) { top: 14px; }
+    .burger.active span:nth-child(1) { top: 7px; transform: rotate(45deg); }
+    .burger.active span:nth-child(2) { opacity: 0; }
+    .burger.active span:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+    .hero { position: relative; overflow: hidden; background: var(--blue); color: white; text-align: center; padding: 64px 24px; }
+    .hero::before {
+      content: ""; position: absolute; inset: 0;
+      background-image:url('https://static.wixstatic.com/media/11062b_b5e89122fb634a96b2494d0b4523fc56~mv2.jpg/v1/fill/w_1920,h_1279,al_c,q_90,usm_0.66_1.00_0.01/11062b_b5e89122fb634a96b2494d0b4523fc56~mv2.jpg'),url('assets/hero-bg-fallback.jpg');
+      background-size: cover; background-position: center; background-repeat: no-repeat; opacity: .35;
+    }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(11,37,69,.35), rgba(11,37,69,.85)); }
+    .hero-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+    .hero h1 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-weight: 600; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.1; }
+    .hero-kicker { margin-top: 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .18em; color: rgba(255,255,255,.7); }
+    .hero p { margin: 20px auto 0; max-width: 760px; font-size: 15px; line-height: 1.75; color: rgba(255,255,255,.82); }
+    .main { background: linear-gradient(to bottom, var(--soft), white); padding: 64px 16px; }
+    .back-row { margin: 0 0 24px; }
+    .back-link { display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border); background:white; color:var(--blue); text-decoration:none; padding:9px 13px; font-size:12px; font-weight:700; transition:.16s ease; }
+    .back-link:hover { border-color:var(--gold); transform:translateX(-2px); }
+    .container { max-width: 1180px; min-width: 0; margin: 0 auto; }
+    .intro { max-width: 780px; margin: 0 auto 40px; text-align: center; }
+    .eyebrow { margin: 0 0 8px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .intro h2, .section-title, .panel-title, .footer-title { font-family: "Playfair Display", Georgia, serif; }
+    .intro h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.35rem); line-height: 1.15; font-weight: 600; color: var(--text); }
+    .intro p { margin: 16px 0 0; font-size: 14px; line-height: 1.75; color: var(--muted); }
+    .layout { min-width: 0; display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 24px; align-items: start; }
+    .sidebar { min-width: 0; position: sticky; top: 88px; background: white; border: 1px solid var(--border); box-shadow: var(--shadow); padding: 20px; }
+    .side-section { padding: 20px 0; border-top: 1px solid var(--border); }
+    .side-section:first-child { padding-top: 0; border-top: 0; }
+    .side-section:last-child { padding-bottom: 0; }
+    .panel-title { margin: 0 0 10px; color: var(--blue); font-size: 1.05rem; font-weight: 600; }
+    .hint { margin: 4px 0 12px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .button-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .button-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .choice-btn, .toggle-btn, .small-btn { border: 1px solid var(--border); background: white; color: var(--blue); padding: 10px 12px; text-align: left; font-size: 12px; font-weight: 600; transition: .16s ease; }
+    .choice-btn:hover, .toggle-btn:hover, .small-btn:hover { background: var(--soft); }
+    .choice-btn.active, .toggle-btn.active { border-color: var(--blue); background: var(--blue); color: white; }
+    .visible-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--border); background: white; padding: 8px 10px; font-size: 12px; margin-top: 8px; }
+    .visible-row label { display: flex; align-items: center; gap: 8px; color: var(--blue); min-width: 0; }
+    .visible-row input { accent-color: var(--gold); }
+    .only-btn { border: 0; background: transparent; color: var(--gold); font-size: 11px; text-decoration: underline; text-underline-offset: 2px; padding: 0; }
+    .input-block { display: block; margin: 0 0 14px; }
+    .input-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; color: var(--blue); font-size: 12px; font-weight: 600; }
+    .input-label span:last-child { color: var(--muted); font-weight: 400; }
+    .num-input { width: 100%; margin-top: 8px; border: 1px solid var(--border); background: white; padding: 9px 10px; font-size: 13px; color: var(--text); outline: 0; }
+    .num-input:focus { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(200,169,81,.15); }
+    .range-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 8px; }
+    .range-row input { width: 100%; accent-color: var(--gold); }
+    .range-max { min-width: 72px; text-align: right; font-size: 10px; color: var(--muted-light); }
+    .equal-box { border: 1px solid var(--border); background: var(--soft); padding: 12px; margin-bottom: 14px; }
+    .primary-btn { width: 100%; border: 0; background: var(--blue); color: white; margin-top: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700; transition: .16s ease; }
+    .primary-btn:hover { background: var(--blue-mid); }
+    .note { border: 1px solid var(--border); background: white; padding: 10px 12px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .warning { border: 1px solid var(--warning-border); background: var(--warning-bg); color: var(--warning-text); padding: 12px; font-size: 12px; line-height: 1.6; }
+    .accordion { border: 1px solid var(--border); background: white; }
+    .accordion-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 0; background: transparent; padding: 12px; color: var(--blue); text-align: left; font-size: 12px; font-weight: 600; }
+    .accordion-head:hover { background: var(--soft); }
+    .accordion-body { border-top: 1px solid var(--border); padding: 12px; }
+    .side-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 0; background: transparent; padding: 0; color: var(--blue); text-align: left; }
+    .side-toggle:hover .panel-title { color: var(--blue-mid); }
+    .side-toggle .panel-title { margin: 0; transition: color .16s ease; }
+    .side-toggle-mark { flex: 0 0 auto; width: 24px; height: 24px; display: grid; place-items: center; border: 1px solid var(--border); color: var(--gold-dark); font-size: 16px; line-height: 1; background: white; }
+    .section-body { padding-top: 12px; }
+    .side-section.is-collapsed { padding-top: 16px; padding-bottom: 16px; }
+    .content { min-width: 0; display: grid; gap: 20px; }
+    .card { min-width: 0; overflow: hidden; border: 1px solid var(--border); background: white; padding: 20px; box-shadow: var(--shadow); }
+    .basis-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .basis-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .basis-value { margin-top: 12px; color: var(--blue); font-size: 1.6rem; font-weight: 700; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .basis-desc { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .card-head { min-width: 0; display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    .section-title { margin: 0; color: var(--blue); font-size: 1.45rem; font-weight: 600; line-height: 1.15; }
+    .section-desc { margin: 8px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .pill { max-width: 100%; border: 1px solid var(--border); background: var(--soft); padding: 10px 12px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .comparison-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .comparison-card { min-height: 205px; min-width: 0; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--border); background: white; padding: 12px; text-align: left; transition: .16s ease; }
+    .comparison-card:hover { transform: translateY(-2px); box-shadow: 0 16px 40px rgba(11,37,69,.08); }
+    .comparison-title-row { height: 42px; min-width: 0; display: block; color: var(--muted); font-size: 12px; line-height: 1.35; }
+    .comparison-title { min-width: 0; overflow: hidden; overflow-wrap: break-word; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .comparison-icon { flex-shrink: 0; padding-top: 2px; color: var(--muted-light); }
+    .comparison-rate { height: 38px; margin-top: 12px; overflow: hidden; white-space: nowrap; color: var(--blue); font-size: 1.75rem; font-weight: 700; line-height: 1; }
+    .comparison-lines { display: grid; gap: 6px; margin-top: 12px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .comparison-line { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .two-col { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .bar-list { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 118px 1fr auto; gap: 12px; align-items: center; font-size: 13px; }
+    .bar-name { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar-track { height: 24px; display: flex; gap: 4px; border: 1px solid #eeeeea; background: var(--soft); padding: 4px; }
+    .bar-seg { height: 100%; min-width: 2%; transition: opacity .15s ease; }
+    .bar-seg:hover { opacity: .8; }
+    .bar-value { min-width: 64px; text-align: right; color: var(--blue); font-weight: 700; }
+    .tooltip { display: inline-block; margin-top: 10px; background: var(--blue); color: white; padding: 8px 10px; font-size: 12px; box-shadow: 0 10px 24px rgba(0,0,0,.18); }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; color: var(--muted); font-size: 12px; }
+    .legend span { display: inline-flex; align-items: center; gap: 8px; }
+    .legend i { width: 12px; height: 12px; display: inline-block; border: 1px solid rgba(0,0,0,.05); }
+    .net-row { display: grid; grid-template-columns: 118px 1fr 108px; gap: 12px; align-items: center; margin-bottom: 12px; font-size: 13px; }
+    .net-track { position: relative; height: 32px; overflow: hidden; border: 1px solid #eeeeea; background: var(--soft); }
+    .net-fill { position: absolute; inset: 0 auto 0 0; display: flex; }
+    .net-value { text-align: right; color: var(--muted); font-size: 11px; }
+    .net-value strong { color: var(--blue); }
+    .curve-svg { display: block; width: 100%; max-width: 100%; height: 288px; overflow: hidden; }
+    .single-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .single-rate { min-width: 150px; background: var(--blue); color: white; padding: 16px 20px; text-align: right; }
+    .single-rate-label { color: rgba(255,255,255,.6); font-size: 10px; text-transform: uppercase; letter-spacing: .14em; }
+    .single-rate-value { font-size: 2rem; font-weight: 700; line-height: 1.15; }
+    .stats-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+    .stat-box { min-width: 0; overflow: hidden; border: 1px solid var(--border); background: var(--soft); padding: 16px; }
+    .stat-label { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-value { margin-top: 4px; color: var(--blue); font-size: 1.2rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stat-hint { margin-top: 4px; color: var(--muted-light); font-size: 11px; line-height: 1.4; }
+    .method { border: 1px solid var(--border); background: var(--soft); padding: 20px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .method h3 { margin: 0 0 8px; color: var(--blue); font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; }
+    .method-note { margin-top: 16px; border: 1px solid var(--border); background: white; padding: 12px 16px; font-size: 12px; line-height: 1.6; }
+    .sanity { margin-top: 16px; border: 1px solid var(--ok-border); background: var(--ok-bg); color: var(--ok-text); padding: 12px 16px; font-size: 12px; }
+    .sanity.bad { border-color: var(--bad-border); background: var(--bad-bg); color: var(--bad-text); }
+
+    .calc-disclaimer { margin-top: 16px; border: 1px solid var(--warning-border); background: var(--warning-bg); color: var(--warning-text); padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .calc-disclaimer p { flex: 1 1 460px; margin: 0; font-size: 12.5px; line-height: 1.55; }
+    .calc-disclaimer-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: 36px; padding: 9px 14px; border: 1px solid var(--blue); background: transparent; color: var(--blue); text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .03em; transition: .16s ease; }
+    .calc-disclaimer-btn:hover { background: var(--blue); color: white; transform: translateY(-1px); }
+    .footer { position: relative; overflow: hidden; padding: 2.5rem 2rem; background: var(--blue); color: var(--white); }
+    .footer .hero-bg { position: absolute; inset: 0; background-image: url('https://static.wixstatic.com/media/11062b_b5e89122fb634a96b2494d0b4523fc56~mv2.jpg/v1/fill/w_1920,h_1279,al_c,q_90,usm_0.66_1.00_0.01/11062b_b5e89122fb634a96b2494d0b4523fc56~mv2.jpg'), url('assets/hero-bg-fallback.jpg'); background-position: center; background-size: cover; background-repeat: no-repeat; opacity: 1; z-index: 0; }
+        .footer::before { content: ''; position: absolute; inset: 0; background: rgba(11,37,69,0.74); z-index: 1; }
+    .footer-inner { position: relative; z-index: 2; max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-col h4 { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.7); margin: 0 0 0.4rem; font-weight: 500; }
+    .footer-col p, .footer-col a { font-size: 0.82rem; color: var(--white); text-decoration: none; line-height: 1.7; display: block; margin: 0; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-copy { width: 100%; text-align: center; margin-top: 1.5rem; padding-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.15); font-size: 0.72rem; color: rgba(255,255,255,0.7); }
+    .footer-copy a { color: rgba(255,255,255,0.7); text-decoration: none; }
+    .footer-copy a:hover { color: var(--white); }
+    .wa-float { position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 90; width: 50px; height: 50px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; text-decoration: none; box-shadow: 0 3px 12px rgba(37,211,102,0.3); transition: transform 0.3s; }
+    .wa-float:hover { transform: scale(1.08); }
+    @media (max-width: 1060px) {
+      .header-nav { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.98); flex-direction: column; align-items: center; justify-content: center; gap: 2rem; z-index: 100; }
+      .header-nav.open { display: flex; }
+      .header-nav a { font-size: 1.1rem; color: var(--blue); }
+      .burger { display: block; }
+      .logo-sub { display: none; }
+    }
+    @media (max-width: 1100px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .comparison-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .footer { padding: 2rem 1rem; }
+      .footer-inner { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .footer-col h4 { font-size: 0.85rem; }
+      .footer-col p, .footer-col a { font-size: 0.75rem; }
+      .footer-copy { font-size: 0.62rem; }
+      .wa-float { width: 44px; height: 44px; bottom: 1rem; right: 1rem; }
+      
+      .header-inner { padding: 0 1rem; height: 56px; }
+      .logo-k { font-size: 0.82rem; letter-spacing: 0.22em; }
+      .logo-t { font-size: 0.82rem; letter-spacing: 0.26em; }
+      .logo-sep { height: 26px; }
+      .lang-select { font-size: 0.7rem; padding: 0.15rem 0.3rem; }
+      .main { padding: 40px 12px; }
+      .hero { padding: 48px 16px; }
+      .sidebar, .card { padding: 16px; }
+      .card-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+      .pill { white-space: normal; }
+      .section-title { font-size: 1.25rem; }
+      .basis-grid, .comparison-grid, .two-col { grid-template-columns: 1fr; }
+      .bar-row, .net-row { grid-template-columns: 1fr; }
+      .bar-value, .net-value { text-align: left; }
+      .single-head { align-items: stretch; flex-direction: column; }
+      .single-rate { text-align: left; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Katashov Tax",
+  "url": "https://katashovtax.nl/",
+  "description": "Tax and accounting services in the Netherlands for individuals, expats, ZZP entrepreneurs and small businesses.",
+  "areaServed": {
+    "@type": "Country",
+    "name": "Netherlands"
+  },
+  "email": "info@katashovtax.nl",
+  "telephone": "+31639792725",
+  "sameAs": [
+    "https://www.instagram.com/katashovtax",
+    "https://www.linkedin.com/company/katashovtax/"
+  ]
+}</script></head>
+<body>
+<div id="app"></div>
+<script>
+    const euro = new Intl.NumberFormat('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const pct = new Intl.NumberFormat('ru-RU', { style: 'percent', maximumFractionDigits: 1 });
+    const plainNumber = new Intl.NumberFormat('nl-NL', { maximumFractionDigits: 0 });
+    const compactNumberRu = new Intl.NumberFormat('en-GB', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+
+    const BRAND = { blue: '#0b2545', blueMid: '#0f3460', accent: '#c8a951', accentLight: '#dfc476', goldDark: '#8f6a27', taxGrey: '#d0d0cd', thirtyRuling: '#466a92' };
+    const TAX_YEAR = '2026';
+    const MONEY_MAX = 500000;
+    const INVESTMENT_MAX = 250000;
+    const DGA_SALARY_MAX = 250000;
+    const CURVE_MIN = 20000;
+    const CURVE_MAX = 500000;
+    const CURVE_STEP = 20000;
+    const COMPARISON_CARD_MIN_HEIGHT = 205;
+
+    const TAX = {
+      box1: [
+        { upTo: 38883, rate: 0.3575 },
+        { upTo: 78426, rate: 0.3756 },
+        { upTo: Infinity, rate: 0.495 }
+      ],
+      generalCredit: { max: 3115, start: 29736, rate: 0.06398, zeroAt: 78426 },
+      labourCredit: [
+        { upTo: 11965, base: 0, rate: 0.08324, offset: 0 },
+        { upTo: 25845, base: 996, rate: 0.31009, offset: 11965 },
+        { upTo: 45592, base: 5300, rate: 0.0195, offset: 25845 },
+        { upTo: 132920, base: 5685, rate: -0.0651, offset: 45592 },
+        { upTo: Infinity, fixed: 0 }
+      ],
+      zvwEmployer: 0.061,
+      zvwSelf: 0.0485,
+      zvwBase: 79409,
+      zelfstandigenaftrek: 1200,
+      startersaftrek: 2123,
+      mkb: 0.127,
+      vpb: { threshold: 200000, low: 0.19, high: 0.258 },
+      box2: { threshold: 68843, low: 0.245, high: 0.31 },
+      dgaSalary: 58000,
+      kia: { min: 2900, band1: 71683, band2: 132746, max: 398236, fixed: 20072, phaseRate: 0.0756 },
+      eia: 0.4,
+      mia: { I: 0.45, II: 0.36, III: 0.27 },
+      thirtyRuling: { allowanceRate: 0.30, taxableSalaryStandard: 48013, taxableSalaryUnder30Master: 36497, maxSalaryBase: 262000, maxAllowance: 78600 }
+    };
+
+    const SCENARIOS = [
+      { key: 'employee', label: 'Employee', title: 'Employee' },
+      { key: 'zzp', label: 'ZZP', title: 'ZZP / eenmanszaak' },
+      { key: 'starter', label: 'ZZP starter', title: 'ZZP starter' },
+      { key: 'bv', label: 'BV+DGA', title: 'BV + DGA' }
+    ];
+
+    const META = {
+      employee: { label: 'Employee', color: BRAND.blueMid },
+      employee30: { label: 'Employee + 30% ruling', color: BRAND.thirtyRuling },
+      zzp: { label: 'ZZP', color: BRAND.accent },
+      starter: { label: 'ZZP starter', color: BRAND.accentLight },
+      bv: { label: 'BV+DGA', color: BRAND.goldDark }
+    };
+
+    const state = {
+      active: 'compare',
+      targetBase: 100000,
+      grossSalary: 100000,
+      zzpProfit: 100000,
+      bvProfit: 100000,
+      investment: 0,
+      useKia: true,
+      useThirtyRuling: false,
+      useThirtyRulingUnder30Master: false,
+      specialRegime: 'none',
+      miaCategory: 'I',
+      depreciationRate: 20,
+      dgaSalary: TAX.dgaSalary,
+      dividendPayout: 100,
+      showGreenInvestment: false,
+      collapsed: { scenario: false, ruling: true, visible: false, bases: false, investment: false, bv: false },
+      visible: { employee: true, employee30: true, zzp: true, starter: true, bv: true },
+      curveHover: null,
+      barHover: null,
+      netHover: null
+    };
+
+    function safe(n) { return Number.isFinite(Number(n)) ? Number(n) : 0; }
+    function clamp(n, min = 0, max = Infinity) { return Math.min(Math.max(safe(n), min), max); }
+    function money(n) { return Math.round(safe(n)); }
+    function effectiveTaxRate(tax, base) { return Math.max(0, base > 0 ? tax / base : 0); }
+    function shouldShowBvPolicy(active) { return active === 'compare' || active === 'bv'; }
+    function shouldShowThirtyRulingSection(active) { return active === 'compare' || active === 'employee'; }
+    function shouldShowBaseSection(active) { return ['compare', 'employee', 'zzp', 'starter', 'bv'].includes(active); }
+    function shouldShowVisibleSection(active) { return active === 'compare'; }
+    function shouldShowDepreciationSection(active) { return active === 'compare' || active === 'starter'; }
+    function shouldShowInvestmentSection(active) { return active !== 'employee'; }
+    function comparisonScenarioOptions() {
+      const employee30 = { key: 'employee30', label: META.employee30.label, title: META.employee30.label };
+      return state.useThirtyRuling ? [SCENARIOS[0], employee30, ...SCENARIOS.slice(1)] : SCENARIOS;
+    }
+    function visibleScenarioKeys() { return comparisonScenarioOptions().map((scenario) => scenario.key); }
+    function individualCurveKeys(active) { return active === 'employee' && state.useThirtyRuling ? ['employee', 'employee30'] : [active]; }
+    function html(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+    function tooltipTextColor(background) {
+      const hex = String(background || '').trim().replace('#', '');
+      if (!/^[0-9a-fA-F]{6}$/.test(hex)) return '#ffffff';
+      const r = parseInt(hex.slice(0, 2), 16);
+      const g = parseInt(hex.slice(2, 4), 16);
+      const b = parseInt(hex.slice(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance > 0.62 ? '#0b2545' : '#ffffff';
+    }
+    function formatCardEuro(value) {
+      const amount = Math.round(safe(value));
+      const sign = amount < 0 ? '−' : '';
+      const abs = Math.abs(amount);
+      if (abs >= 1000000) return sign + '€ ' + compactNumberRu.format(abs / 1000000) + 'm';
+      if (abs > 500000) return sign + '€ ' + compactNumberRu.format(abs / 1000) + 'k';
+      return sign + '€ ' + plainNumber.format(abs);
+    }
+    function progressiveTax(amount, brackets = TAX.box1) {
+      let tax = 0;
+      let lower = 0;
+      const income = Math.max(0, safe(amount));
+      for (const bracket of brackets) {
+        const part = Math.max(0, Math.min(income, bracket.upTo) - lower);
+        tax += part * bracket.rate;
+        lower = bracket.upTo;
+        if (income <= bracket.upTo) break;
+      }
+      return tax;
+    }
+    function generalCredit(income, d = TAX) {
+      const x = Math.max(0, safe(income));
+      const c = d.generalCredit;
+      if (x <= c.start) return c.max;
+      if (x >= c.zeroAt) return 0;
+      return Math.max(0, c.max - c.rate * (x - c.start));
+    }
+    function labourCredit(income, d = TAX) {
+      const x = Math.max(0, safe(income));
+      const row = d.labourCredit.find((r) => x <= r.upTo) || d.labourCredit[d.labourCredit.length - 1];
+      if (row.fixed !== undefined) return row.fixed;
+      return Math.max(0, row.base + row.rate * (x - row.offset));
+    }
+    function box1Tax(taxableIncome, labourIncome, d = TAX) {
+      const taxable = Math.max(0, safe(taxableIncome));
+      const raw = progressiveTax(taxable, d.box1);
+      const credits = generalCredit(taxable, d) + labourCredit(Math.max(0, safe(labourIncome)), d);
+      return Math.max(0, raw - credits);
+    }
+    function vpbTax(profit, d = TAX) {
+      const p = Math.max(0, safe(profit));
+      return Math.min(p, d.vpb.threshold) * d.vpb.low + Math.max(0, p - d.vpb.threshold) * d.vpb.high;
+    }
+    function box2Tax(dividend, d = TAX) {
+      const div = Math.max(0, safe(dividend));
+      return Math.min(div, d.box2.threshold) * d.box2.low + Math.max(0, div - d.box2.threshold) * d.box2.high;
+    }
+    function kiaDeduction(investment, d = TAX) {
+      const inv = Math.max(0, safe(investment));
+      const k = d.kia;
+      if (inv <= k.min) return 0;
+      if (inv <= k.band1) return inv * 0.28;
+      if (inv <= k.band2) return k.fixed;
+      if (inv <= k.max) return Math.max(0, k.fixed - k.phaseRate * (inv - k.band2));
+      return 0;
+    }
+    function investmentDeductions(opts, d = TAX) {
+      const inv = Math.max(0, safe(opts.investment || 0));
+      const depreciationRate = opts.isStarter ? clamp(opts.depreciationRate ?? 20, 0, 100) / 100 : 0.2;
+      const depreciation = inv * depreciationRate;
+      const kia = opts.useKia ? kiaDeduction(inv, d) : 0;
+      let special = 0;
+      let specialLabel = 'none';
+      if (opts.regime === 'eia') {
+        special = inv >= 2500 ? inv * d.eia : 0;
+        specialLabel = 'EIA 40%';
+      }
+      if (opts.regime === 'mia') {
+        special = inv >= 2500 ? inv * d.mia[opts.miaCategory || 'I'] : 0;
+        specialLabel = 'MIA ' + (opts.miaCategory || 'I');
+      }
+      return { depreciation, kia, special, specialLabel, total: depreciation + kia + special };
+    }
+    function calcEmployee(input, d = TAX) {
+      const gross = Math.max(0, safe(input.grossSalary || 0));
+      const incomeTax = box1Tax(gross, gross, d);
+      return {
+        scenario: 'Employee',
+        baseLabel: 'Gross salary',
+        comparisonBase: gross,
+        incomeTax,
+        zvw: 0,
+        vpb: 0,
+        box2: 0,
+        totalTax: incomeTax,
+        netCash: gross - incomeTax,
+        netOther: gross - incomeTax,
+        netSalary: 0,
+        netDividend: 0,
+        effectiveRate: effectiveTaxRate(incomeTax, gross),
+        taxableBase: gross,
+        grossToOwner: gross,
+        retainedProfit: 0,
+        notes: 'Base = employee gross salary. Employer Zvw is not included in personal effective tax rate.'
+      };
+    }
+    function calcThirtyRulingSalaryNorm(useUnder30Master = false, d = TAX) {
+      const rule = d.thirtyRuling;
+      return useUnder30Master ? rule.taxableSalaryUnder30Master : rule.taxableSalaryStandard;
+    }
+    function calcThirtyRulingAllowance(grossSalary, useUnder30Master = false, d = TAX) {
+      const gross = Math.max(0, safe(grossSalary));
+      const rule = d.thirtyRuling;
+      const salaryNorm = calcThirtyRulingSalaryNorm(useUnder30Master, d);
+      const percentageCap = Math.min(gross * rule.allowanceRate, rule.maxAllowance);
+      const salaryNormCap = Math.max(0, gross - salaryNorm - 1);
+      return Math.max(0, Math.min(percentageCap, salaryNormCap));
+    }
+    function calcEmployeeThirtyRuling(input, d = TAX) {
+      const gross = Math.max(0, safe(input.grossSalary || 0));
+      const useUnder30Master = !!input.useUnder30Master;
+      const salaryNorm = calcThirtyRulingSalaryNorm(useUnder30Master, d);
+      const allowance = calcThirtyRulingAllowance(gross, useUnder30Master, d);
+      const taxableSalary = Math.max(0, gross - allowance);
+      const incomeTax = box1Tax(taxableSalary, taxableSalary, d);
+      return {
+        scenario: useUnder30Master ? 'Employee + 30% ruling · under-30 master' : 'Employee + 30% ruling',
+        baseLabel: 'Gross salary',
+        comparisonBase: gross,
+        incomeTax,
+        zvw: 0,
+        vpb: 0,
+        box2: 0,
+        totalTax: incomeTax,
+        netCash: gross - incomeTax,
+        netOther: gross - incomeTax,
+        netSalary: 0,
+        netDividend: 0,
+        effectiveRate: effectiveTaxRate(incomeTax, gross),
+        taxableBase: taxableSalary,
+        grossToOwner: gross,
+        retainedProfit: 0,
+        thirtyRulingAllowance: allowance,
+        thirtyRulingSalaryNorm: salaryNorm,
+        thirtyRulingUnder30Master: useUnder30Master,
+        notes: 'Simplified 30% ruling calculation: the tax-free reimbursement is capped by 30% of gross salary, the €78,600 cap and the selected salary norm of ' + euro.format(salaryNorm) + '. Box 1 is calculated only on taxable salary; employer Zvw is not included.'
+      };
+    }
+    function calcZZP(input, d = TAX) {
+      const grossProfit = Math.max(0, safe(input.profit || 0));
+      const inv = investmentDeductions(input, d);
+      const profitBeforeEntrepreneur = grossProfit - inv.total;
+      const selfDeduct = input.isStarter ? d.zelfstandigenaftrek : Math.min(Math.max(0, profitBeforeEntrepreneur), d.zelfstandigenaftrek);
+      const starterDeduct = input.isStarter ? d.startersaftrek : 0;
+      const afterEntrepreneur = profitBeforeEntrepreneur - selfDeduct - starterDeduct;
+      const mkb = afterEntrepreneur * d.mkb;
+      const taxableBase = afterEntrepreneur - mkb;
+      const incomeTax = box1Tax(Math.max(0, taxableBase), Math.max(0, profitBeforeEntrepreneur), d);
+      const zvw = d.zvwSelf * Math.min(Math.max(0, taxableBase), d.zvwBase);
+      const totalTax = incomeTax + zvw;
+      const netCash = grossProfit - Math.max(0, safe(input.investment || 0)) - totalTax;
+      return {
+        scenario: input.isStarter ? 'ZZP starter' : 'ZZP / eenmanszaak',
+        baseLabel: 'ZZP profit before tax',
+        comparisonBase: grossProfit,
+        incomeTax,
+        zvw,
+        vpb: 0,
+        box2: 0,
+        totalTax,
+        netCash,
+        netOther: netCash,
+        netSalary: 0,
+        netDividend: 0,
+        effectiveRate: effectiveTaxRate(totalTax, grossProfit),
+        taxableBase,
+        grossToOwner: grossProfit,
+        retainedProfit: 0,
+        depreciation: inv.depreciation,
+        kia: inv.kia,
+        special: inv.special,
+        specialLabel: inv.specialLabel,
+        selfDeduct,
+        starterDeduct,
+        mkb,
+        notes: 'Base = ZZP profit before income tax, after ordinary business expenses. Total tax includes Box 1 and Zvw for self-employed persons.'
+      };
+    }
+    function calcBV(input, d = TAX) {
+      const grossProfit = Math.max(0, safe(input.bvProfit || 0));
+      const inv = investmentDeductions({ ...input, isStarter: false }, d);
+      const requestedSalary = Math.max(0, safe(input.dgaSalary || 0));
+      const profitBeforeSalary = grossProfit - inv.total;
+      const salary = Math.min(requestedSalary, Math.max(0, profitBeforeSalary));
+      const taxableVpb = Math.max(0, profitBeforeSalary - salary);
+      const vpb = vpbTax(taxableVpb, d);
+      const afterVpb = Math.max(0, taxableVpb - vpb);
+      const dividend = afterVpb * clamp((input.dividendPayout || 0) / 100, 0, 1);
+      const retainedProfit = Math.max(0, afterVpb - dividend);
+      const box2 = box2Tax(dividend, d);
+      const incomeTax = box1Tax(salary, salary, d);
+      const dgaZvw = d.zvwSelf * Math.min(salary, d.zvwBase);
+      const netSalary = salary - incomeTax - dgaZvw;
+      const netDividend = dividend - box2;
+      const totalTax = incomeTax + dgaZvw + vpb + box2;
+      return {
+        scenario: 'BV + DGA',
+        baseLabel: 'BV profit before DGA salary',
+        comparisonBase: grossProfit,
+        incomeTax,
+        zvw: dgaZvw,
+        vpb,
+        box2,
+        totalTax,
+        netCash: netSalary + netDividend,
+        netOther: 0,
+        netSalary,
+        netDividend,
+        effectiveRate: effectiveTaxRate(totalTax, grossProfit),
+        taxableBase: taxableVpb,
+        grossToOwner: salary + dividend,
+        retainedProfit,
+        dividend,
+        salary,
+        requestedSalary,
+        salaryCappedByProfit: salary < requestedSalary,
+        depreciation: inv.depreciation,
+        kia: inv.kia,
+        special: inv.special,
+        specialLabel: inv.specialLabel,
+        notes: 'Base = BV profit before DGA salary. DGA salary is capped by available profit; VPB and dividends are calculated afterwards.'
+      };
+    }
+    function buildResults(s, d = TAX) {
+      const common = { investment: s.investment, useKia: s.useKia, regime: s.specialRegime, miaCategory: s.miaCategory };
+      return {
+        employee: calcEmployee({ grossSalary: s.grossSalary }, d),
+        employee30: calcEmployeeThirtyRuling({ grossSalary: s.grossSalary, useUnder30Master: s.useThirtyRulingUnder30Master }, d),
+        zzp: calcZZP({ ...common, profit: s.zzpProfit, depreciationRate: 20, isStarter: false }, d),
+        starter: calcZZP({ ...common, profit: s.zzpProfit, depreciationRate: s.depreciationRate, isStarter: true }, d),
+        bv: calcBV({ ...common, bvProfit: s.bvProfit, dgaSalary: s.dgaSalary, dividendPayout: s.dividendPayout }, d)
+      };
+    }
+    function getDynamicCurveMax(input = {}) {
+      const maxInput = Math.max(CURVE_MIN, safe(input.grossSalary), safe(input.zzpProfit), safe(input.bvProfit), safe(input.targetBase));
+      const padded = Math.ceil((maxInput * 1.25) / 50000) * 50000;
+      return clamp(Math.max(100000, padded), 100000, CURVE_MAX);
+    }
+    function makeCurveRows(input, d = TAX, curveMax = getDynamicCurveMax(input)) {
+      const rows = [];
+      const maxIncome = clamp(curveMax, CURVE_MIN, CURVE_MAX);
+      const step = maxIncome <= 150000 ? 10000 : CURVE_STEP;
+      for (let income = CURVE_MIN; income <= maxIncome; income += step) {
+        const r = buildResults({ ...input, grossSalary: income, zzpProfit: income, bvProfit: income }, d);
+        rows.push({
+          income: income / 1000,
+          employee: Math.max(0, +(r.employee.effectiveRate * 100).toFixed(1)),
+          employee30: Math.max(0, +(r.employee30.effectiveRate * 100).toFixed(1)),
+          zzp: Math.max(0, +(r.zzp.effectiveRate * 100).toFixed(1)),
+          starter: Math.max(0, +(r.starter.effectiveRate * 100).toFixed(1)),
+          bv: Math.max(0, +(r.bv.effectiveRate * 100).toFixed(1))
+        });
+      }
+      const lastIncome = rows[rows.length - 1]?.income * 1000;
+      if (lastIncome !== maxIncome) {
+        const r = buildResults({ ...input, grossSalary: maxIncome, zzpProfit: maxIncome, bvProfit: maxIncome }, d);
+        rows.push({
+          income: maxIncome / 1000,
+          employee: Math.max(0, +(r.employee.effectiveRate * 100).toFixed(1)),
+          employee30: Math.max(0, +(r.employee30.effectiveRate * 100).toFixed(1)),
+          zzp: Math.max(0, +(r.zzp.effectiveRate * 100).toFixed(1)),
+          starter: Math.max(0, +(r.starter.effectiveRate * 100).toFixed(1)),
+          bv: Math.max(0, +(r.bv.effectiveRate * 100).toFixed(1))
+        });
+      }
+      return rows;
+    }
+    function makeCurveHoverRow(input, incomeEuro, d = TAX) {
+      const base = clamp(incomeEuro, CURVE_MIN, CURVE_MAX);
+      const r = buildResults({ ...input, grossSalary: base, zzpProfit: base, bvProfit: base }, d);
+      return {
+        income: base / 1000,
+        incomeEuro: base,
+        employee: Math.max(0, +(r.employee.effectiveRate * 100).toFixed(1)),
+        employee30: Math.max(0, +(r.employee30.effectiveRate * 100).toFixed(1)),
+        zzp: Math.max(0, +(r.zzp.effectiveRate * 100).toFixed(1)),
+        starter: Math.max(0, +(r.starter.effectiveRate * 100).toFixed(1)),
+        bv: Math.max(0, +(r.bv.effectiveRate * 100).toFixed(1))
+      };
+    }
+
+    function buildNetCashRows(results) {
+      return Object.entries(results).map(([key, r]) => ({
+        key,
+        name: META[key]?.label || r.scenario,
+        total: money(r.netCash),
+        tax: Math.max(0, money(r.totalTax || 0)),
+        retained: Math.max(0, money(r.retainedProfit || 0)),
+        netOther: Math.max(0, money(r.netOther || 0)),
+        netSalary: Math.max(0, money(r.netSalary || 0)),
+        netDividend: Math.max(0, money(r.netDividend || 0))
+      }));
+    }
+    function sanityChecks() {
+      const sampleInput = { grossSalary: 100000, zzpProfit: 100000, bvProfit: 100000, investment: 0, useKia: true, specialRegime: 'none', miaCategory: 'I', depreciationRate: 20, dgaSalary: 58000, dividendPayout: 100 };
+      const r = buildResults(sampleInput, TAX);
+      const curve = makeCurveRows(sampleInput, TAX, CURVE_MAX);
+      const initialDynamicCurve = makeCurveRows(sampleInput, TAX);
+      const checks = [
+        ['2026 tax object has box1 brackets', Array.isArray(TAX.box1) && TAX.box1.length === 3],
+        ['progressiveTax is zero for zero income', progressiveTax(0, TAX.box1) === 0],
+        ['KIA below threshold is zero', kiaDeduction(2500, TAX) === 0],
+        ['KIA at 10000 is 28%', Math.abs(kiaDeduction(10000, TAX) - 2800) < 0.01],
+        ['VPB first bracket at 100000 is 19%', Math.abs(vpbTax(100000, TAX) - 19000) < 0.01],
+        ['Box 2 first bracket at 10000 is 24.5%', Math.abs(box2Tax(10000, TAX) - 2450) < 0.01],
+        ['Employee effective tax rate is non-negative', r.employee.effectiveRate >= 0],
+        ['30% ruling lowers taxable salary at 100k', r.employee30.taxableBase < r.employee.taxableBase],
+        ['under-30 master threshold increases 30% ruling benefit at 55k', calcEmployeeThirtyRuling({ grossSalary: 55000, useUnder30Master: true }, TAX).taxableBase < calcEmployeeThirtyRuling({ grossSalary: 55000, useUnder30Master: false }, TAX).taxableBase],
+        ['30% ruling allowance is capped at 78600 for 2026', calcThirtyRulingAllowance(300000, false, TAX) === 78600],
+        ['ZZP total tax includes Zvw', r.zzp.totalTax === r.zzp.incomeTax + r.zzp.zvw],
+        ['BV retained profit is non-negative', r.bv.retainedProfit >= 0],
+        ['BV low profit caps DGA salary', calcBV({ bvProfit: 30000, investment: 0, useKia: false, regime: 'none', miaCategory: 'I', dgaSalary: 58000, dividendPayout: 100 }, TAX).salary === 30000],
+        ['Effective tax rate helper never returns a negative rate', effectiveTaxRate(-1000, 100000) === 0],
+        ['curve starts at 20k', curve[0]?.income === 20],
+        ['curve ends at 500k when forced', curve[curve.length - 1]?.income === 500],
+        ['dynamic initial curve is below 500k', initialDynamicCurve[initialDynamicCurve.length - 1]?.income < 500],
+        ['curve values are finite and non-negative', curve.every((row) => ['employee', 'employee30', 'zzp', 'starter', 'bv'].every((key) => Number.isFinite(row[key]) && row[key] >= 0))],
+        ['dynamic curve expands to 500k for high income', makeCurveRows({ ...sampleInput, grossSalary: 500000, zzpProfit: 500000, bvProfit: 500000 }, TAX).at(-1)?.income === 500],
+        ['money input max is 500k', MONEY_MAX === 500000],
+        ['investment input max is 250k', INVESTMENT_MAX === 250000],
+        ['DGA salary input max is 250k', DGA_SALARY_MAX === 250000],
+        ['tax year label is 2026', TAX_YEAR === '2026'],
+        ['starter depreciation slider supports 50%', investmentDeductions({ investment: 10000, useKia: false, regime: 'none', miaCategory: 'I', isStarter: true, depreciationRate: 50 }, TAX).depreciation === 5000],
+        ['starter depreciation slider caps at 100%', investmentDeductions({ investment: 10000, useKia: false, regime: 'none', miaCategory: 'I', isStarter: true, depreciationRate: 150 }, TAX).depreciation === 10000],
+        ['ordinary depreciation remains 20%', investmentDeductions({ investment: 10000, useKia: false, regime: 'none', miaCategory: 'I', isStarter: false, depreciationRate: 100 }, TAX).depreciation === 2000],
+        ['net cash rows preserve scenario count with optional 30% ruling result', buildNetCashRows(r).length === 5],
+        ['BV net cash is split into salary and dividends', buildNetCashRows(r).find((row) => row.key === 'bv')?.netSalary > 0 && buildNetCashRows(r).find((row) => row.key === 'bv')?.netDividend > 0],
+        ['net cash rows include tax segment for every scenario', buildNetCashRows(r).every((row) => row.tax >= 0)],
+        ['BV row includes retained company profit segment', buildNetCashRows(r).find((row) => row.key === 'bv')?.retained >= 0],
+        ['comparison cards remain compact', COMPARISON_CARD_MIN_HEIGHT <= 210],
+        ['comparison card euro starts with symbol and space', formatCardEuro(100000).startsWith('€ ')],
+        ['comparison card euro keeps 100k readable', formatCardEuro(100000) === '€ 100.000'],
+        ['formatCardEuro compacts very large values', formatCardEuro(1500000).includes('m')],
+        ['investment section collapses for employee', shouldShowInvestmentSection('employee') === false],
+        ['investment section stays open for comparison and business scenarios', ['compare', 'zzp', 'starter', 'bv'].every((key) => shouldShowInvestmentSection(key))],
+        ['BV policy is expanded for compare and bv', shouldShowBvPolicy('compare') && shouldShowBvPolicy('bv')],
+        ['BV policy is collapsed outside compare and bv', !shouldShowBvPolicy('employee') && !shouldShowBvPolicy('zzp') && !shouldShowBvPolicy('starter')],
+        ['30% ruling section is available only for compare and employee', shouldShowThirtyRulingSection('compare') && shouldShowThirtyRulingSection('employee') && !shouldShowThirtyRulingSection('zzp') && !shouldShowThirtyRulingSection('starter') && !shouldShowThirtyRulingSection('bv')],
+        ['income/profit base controls are available in compare and individual tabs', ['compare', 'employee', 'zzp', 'starter', 'bv'].every((key) => shouldShowBaseSection(key))],
+        ['visible scenarios section is expanded only for compare', shouldShowVisibleSection('compare') && !shouldShowVisibleSection('employee') && !shouldShowVisibleSection('zzp') && !shouldShowVisibleSection('starter') && !shouldShowVisibleSection('bv')],
+        ['starter depreciation section is expanded for compare and starter only', shouldShowDepreciationSection('compare') && shouldShowDepreciationSection('starter') && !shouldShowDepreciationSection('employee') && !shouldShowDepreciationSection('zzp') && !shouldShowDepreciationSection('bv')],
+        ['bar hover tooltip is disabled', !barChart([{ name: 'test', value: 10 }], { percent: true }).includes('data-bar-hover') && !barChart([{ name: 'test', value: 10 }], { percent: true }).includes('tooltip')]
+      ];
+      const failed = checks.filter(([, pass]) => !pass).map(([name]) => name);
+      return { passed: checks.length - failed.length, total: checks.length, failed };
+    }
+
+    function currentInput() {
+      return {
+        grossSalary: state.grossSalary,
+        useThirtyRuling: state.useThirtyRuling,
+        useThirtyRulingUnder30Master: state.useThirtyRulingUnder30Master,
+        zzpProfit: state.zzpProfit,
+        bvProfit: state.bvProfit,
+        investment: state.investment,
+        useKia: state.useKia,
+        specialRegime: state.specialRegime,
+        miaCategory: state.miaCategory,
+        depreciationRate: state.depreciationRate,
+        dgaSalary: state.dgaSalary,
+        dividendPayout: state.dividendPayout
+      };
+    }
+    function inputControl(id, label, value, max = MONEY_MAX, step = 1000, suffix = '€') {
+      const display = formatInputValue(value, suffix);
+      const maxText = suffix === '€' ? euro.format(max) : max + suffix;
+      return `
+        <label class="input-block" data-control="${id}">
+          <div class="input-label"><span>${html(label)}</span><span data-display="${id}" data-suffix="${suffix}">${html(display)}</span></div>
+          <input class="num-input" type="number" min="0" max="${max}" step="${step}" value="${value}" data-input="${id}" data-kind="number" />
+          <div class="range-row"><input type="range" min="0" max="${max}" step="${step}" value="${value}" data-input="${id}" data-kind="range" /><span class="range-max">up to ${html(maxText)}</span></div>
+        </label>`;
+    }
+    function formatInputValue(value, suffix) {
+      return suffix === '€' ? euro.format(value) : value + suffix;
+    }
+    function updateInputState(el) {
+      const id = el.dataset.input;
+      const max = id === 'investment' ? INVESTMENT_MAX : id === 'dgaSalary' ? DGA_SALARY_MAX : id === 'depreciationRate' || id === 'dividendPayout' ? 100 : MONEY_MAX;
+      state[id] = clamp(el.value, 0, max);
+      state.curveHover = null;
+      return { id, value: state[id] };
+    }
+    function syncInputControl(id, value) {
+      document.querySelectorAll(`[data-input="${id}"]`).forEach((node) => {
+        if (String(node.value) !== String(value)) node.value = value;
+      });
+      document.querySelectorAll(`[data-display="${id}"]`).forEach((node) => {
+        node.textContent = formatInputValue(value, node.dataset.suffix || '€');
+      });
+    }
+    function toggleButton(active, label, attrs) {
+      return `<button type="button" class="toggle-btn${active ? ' active' : ''}" ${attrs}>${html(label)}</button>`;
+    }
+    function basisCards() {
+      const cards = [
+        ['Employee', state.grossSalary, 'Gross salary before Box 1.'],
+        ['ZZP', state.zzpProfit, 'Profit before tax, after ordinary business expenses.'],
+        ['BV', state.bvProfit, 'BV profit before DGA salary, VPB and dividends.']
+      ];
+      return `<div class="basis-grid">${cards.map(([title, value, desc]) => `
+        <section class="card">
+          <div class="basis-meta"><span>${html(title)}</span></div>
+          <div class="basis-value">${euro.format(value)}</div>
+          <p class="basis-desc">${html(desc)}</p>
+        </section>`).join('')}</div>`;
+    }
+    function comparisonCard(key, result) {
+      const targetTab = key === 'employee30' ? 'employee' : key;
+      const lines = [
+        ['base', formatCardEuro(result.comparisonBase)],
+        ['taxes', formatCardEuro(result.totalTax)],
+        ['netto', formatCardEuro(result.netCash)]
+      ];
+      return `<button type="button" class="comparison-card" data-tab="${targetTab}">
+        <div class="comparison-title-row"><span class="comparison-title">${html(result.scenario)}</span></div>
+        <div class="comparison-rate">${pct.format(result.effectiveRate)}</div>
+        <div class="comparison-lines">${lines.map(([label, value]) => `<div class="comparison-line" title="${html(label + ': ' + value)}">${html(label)}: ${html(value)}</div>`).join('')}</div>
+      </button>`;
+    }
+    function sectionHeading(title, desc = '') {
+      return `<div class="card-head"><div><h2 class="section-title">${html(title)}</h2>${desc ? `<p class="section-desc">${html(desc)}</p>` : ''}</div></div>`;
+    }
+    function barChart(rows, options = {}) {
+      const keys = options.keys || ['value'];
+      const colors = options.colors || [BRAND.accent];
+      const percent = !!options.percent;
+      const max = Math.max(1, ...rows.flatMap((r) => keys.map((k) => Math.max(0, r[k] || 0))));
+      const formatValue = (value) => percent ? value + '%' : euro.format(value);
+      const body = rows.map((row, rowIndex) => `
+        <div class="bar-row">
+          <div class="bar-name">${html(row.name)}</div>
+          <div class="bar-track">${keys.map((key, i) => {
+            const value = row[key] || 0;
+            const width = Math.max(2, (value / max) * 100);
+            const segColor = row.color || colors[i % colors.length];
+            return `<div class="bar-seg" style="width:${width}%; background:${segColor}"></div>`;
+          }).join('')}</div>
+          <div class="bar-value">${formatValue(row.value ?? row.net ?? 0)}</div>
+        </div>`).join('');
+      return `<div class="bar-list">${body}</div>`;
+    }
+    function netCashOwnerChart(rows) {
+      const segments = [
+        { key: 'netOther', label: 'Net income', color: BRAND.accent },
+        { key: 'netSalary', label: 'BV: net DGA salary', color: BRAND.accent },
+        { key: 'netDividend', label: 'BV: net dividends', color: BRAND.goldDark },
+        { key: 'retained', label: 'BV: retained in BV', color: BRAND.blue },
+        { key: 'tax', label: 'Taxes and Zvw', color: BRAND.taxGrey }
+      ];
+      const rowSum = (row) => segments.reduce((sum, segment) => sum + Math.max(0, row[segment.key] || 0), 0);
+      const maxTotal = Math.max(1, ...rows.map(rowSum));
+      const rowsHtml = rows.map((row) => {
+        const rowTotal = rowSum(row);
+        return `<div class="net-row">
+          <div class="bar-name" style="font-weight:600;color:var(--blue)">${html(row.name)}</div>
+          <div class="net-track"><div class="net-fill" style="width:${Math.max(1, (rowTotal / maxTotal) * 100)}%">
+            ${segments.map((segment) => {
+              const value = row[segment.key] || 0;
+              if (value <= 0) return '';
+              const width = Math.max(2, (value / Math.max(1, rowTotal)) * 100);
+              return `<div class="bar-seg" data-net-hover="${html(row.name)}|${html(segment.label)}|${value}|${segment.color}" style="width:${width}%;background:${segment.color}"></div>`;
+            }).join('')}
+          </div></div>
+          <div class="net-value">Netto<br><strong>${euro.format(row.total)}</strong><br><span>Tax: ${euro.format(row.tax)}</span></div>
+        </div>`;
+      }).join('');
+      const legend = `<div class="legend">${segments.map((s) => `<span><i style="background:${s.color}"></i>${html(s.label)}</span>`).join('')}</div>`;
+      const hoverText = typeof state.netHover === 'string' ? state.netHover : state.netHover?.text;
+      const hoverStyle = state.netHover?.color ? ` style="background:${html(state.netHover.color)};color:${tooltipTextColor(state.netHover.color)}"` : '';
+      return `${rowsHtml}${legend}${hoverText ? `<div class="tooltip"${hoverStyle}>${html(hoverText)}</div>` : ''}`;
+    }
+    function curveChart(data, keys) {
+      const w = 760;
+      const h = 260;
+      const p = { l: 48, r: 16, t: 14, b: 32 };
+      const safeKeys = keys.filter((key) => META[key]);
+      const maxY = Math.max(1, ...data.flatMap((r) => safeKeys.map((k) => r[k] || 0)));
+      const minX = data[0]?.income ?? 20;
+      const maxX = data[data.length - 1]?.income ?? 150;
+      const x = (v) => p.l + ((v - minX) / Math.max(1, maxX - minX)) * (w - p.l - p.r);
+      const y = (v) => p.t + (h - p.t - p.b) - (v / maxY) * (h - p.t - p.b);
+      const tickStep = maxX <= 150 ? 20 : maxX <= 300 ? 50 : 100;
+      const ticks = Array.from(new Set([minX, maxX, ...Array.from({ length: 12 }, (_, i) => Math.ceil(minX / tickStep) * tickStep + i * tickStep).filter((v) => v > minX && v < maxX)])).sort((a, b) => a - b);
+      const grid = [0, 1, 2, 3, 4].map((i) => {
+        const yy = p.t + ((h - p.t - p.b) * i) / 4;
+        return `<g><line x1="${p.l}" x2="${w - p.r}" y1="${yy}" y2="${yy}" stroke="#ebe8df" stroke-dasharray="3 3"/><text x="${p.l - 8}" y="${yy + 4}" text-anchor="end" font-size="11" fill="#666">${Math.round(maxY * (1 - i / 4))}%</text></g>`;
+      }).join('');
+      const tickLabels = ticks.map((v) => `<text x="${x(v)}" y="${h - 10}" text-anchor="middle" font-size="11" fill="#666">${v}k</text>`).join('');
+      const paths = safeKeys.map((key) => {
+        const d = data.map((r, i) => `${i ? 'L' : 'M'}${x(r.income)},${y(r[key] || 0)}`).join(' ');
+        return `<path d="${d}" fill="none" stroke="${META[key].color}" stroke-width="3"/>`;
+      }).join('');
+      let hoverLayer = '';
+      if (state.curveHover) {
+        const row = state.curveHover;
+        const tooltipX = Math.min(x(row.income) + 12, w - 200);
+        const textX = tooltipX + 10;
+        hoverLayer = `<g pointer-events="none">
+          <line x1="${x(row.income)}" x2="${x(row.income)}" y1="${p.t}" y2="${h - p.b}" stroke="#0b2545" stroke-dasharray="4 4" opacity="0.35"/>
+          <rect x="${tooltipX}" y="${p.t + 8}" width="188" height="${30 + safeKeys.length * 18}" fill="#0b2545" opacity="0.94"/>
+          <text x="${textX}" y="${p.t + 26}" font-size="12" fill="#fff" font-weight="700">Base: ${html(row.incomeEuro ? euro.format(row.incomeEuro) : '€' + row.income + 'k')}</text>
+          ${safeKeys.map((key, i) => `<text x="${textX}" y="${p.t + 46 + i * 18}" font-size="12" fill="#fff">${html(META[key].label)}: ${row[key]}%</text>`).join('')}
+        </g>`;
+      }
+      const legend = `<div class="legend">${safeKeys.map((k) => `<span><i style="background:${META[k].color}"></i>${html(META[k].label)}</span>`).join('')}</div>`;
+      return `<div><svg class="curve-svg" viewBox="0 0 ${w} ${h}" data-curve-hotzone="1">${grid}${tickLabels}${paths}${hoverLayer}<rect x="${p.l}" y="${p.t}" width="${w - p.l - p.r}" height="${h - p.t - p.b}" fill="transparent" data-curve-rect="1" style="cursor:crosshair"/></svg>${legend}</div>`;
+    }
+    function compareView(visibleResults, compareRows, netCashRows, curve, curveMax, visibleKeys) {
+      return `<section class="card">
+        <div class="card-head"><div><h2 class="section-title">Scenario comparison</h2><p class="section-desc">Only selected scenarios are compared.</p></div><span class="pill">You can leave one scenario selected</span></div>
+        <div class="comparison-grid">${Object.entries(visibleResults).map(([key, result]) => comparisonCard(key, result)).join('')}</div>
+      </section>
+      <div class="two-col">
+        <section class="card">${sectionHeading('Effective tax rate')}${barChart(compareRows, { percent: true })}</section>
+        <section class="card">${sectionHeading('Effective tax rate comparison')}${curveChart(curve, visibleKeys)}</section>
+      </div>
+      <section class="card">${sectionHeading('Net income')}${netCashOwnerChart(netCashRows)}</section>`;
+    }
+    function individualView(current, active, curve, curveMax, results = {}) {
+      const stats = [
+        [current.baseLabel, current.comparisonBase, 'selected base'],
+        ['Taxes and Zvw', current.totalTax, 'total burden'],
+        ['Net income', current.netCash, 'after tax'],
+        ['Gross to owner', current.grossToOwner, 'salary + dividend / profit'],
+        ['Taxable base', current.taxableBase, 'after deductions']
+      ];
+      const curveKeys = individualCurveKeys(active);
+      const employeeRulingComparison = active === 'employee' && state.useThirtyRuling && results.employee30
+        ? `<section class="card">${sectionHeading('Employee: standard calculation and 30% ruling', 'When the option is enabled, the 30% ruling variant is shown next to the standard employee scenario.')}<div class="comparison-grid">${comparisonCard('employee', results.employee)}${comparisonCard('employee30', results.employee30)}</div></section>`
+        : '';
+      const componentRows = (active === 'employee' && state.useThirtyRuling && results.employee30)
+        ? [
+          { name: 'Box 1 · Employee', value: money(results.employee.incomeTax) },
+          { name: 'Box 1 · 30% ruling', value: money(results.employee30.incomeTax) }
+        ].filter((row) => row.value > 0)
+        : [
+          { name: 'Box 1', value: money(current.incomeTax) },
+          { name: 'Zvw', value: money(current.zvw) },
+          { name: 'VPB', value: money(current.vpb || 0) },
+          { name: 'Box 2', value: money(current.box2 || 0) },
+          { name: 'Retained', value: money(current.retainedProfit || 0) }
+        ].filter((row) => row.value > 0);
+      return `<section class="card">
+        <div class="single-head"><div><h2 class="section-title">${html(current.scenario)}</h2><p class="section-desc">${html(current.notes)}</p></div><div class="single-rate"><div class="single-rate-label">effective tax rate</div><div class="single-rate-value">${pct.format(current.effectiveRate)}</div></div></div>
+        <div class="stats-grid">${stats.map(([title, value, hint]) => `<div class="stat-box"><div class="stat-label">${html(title)}</div><div class="stat-value">${euro.format(value)}</div><div class="stat-hint">${html(hint)}</div></div>`).join('')}</div>
+      </section>
+      ${employeeRulingComparison}
+      <section class="card">${sectionHeading(`Effective tax rate change · ${current.scenario}`)}${curveChart(curve, curveKeys)}</section>
+      <section class="card">${sectionHeading('Tax burden by component')}${barChart(componentRows)}</section>`;
+    }
+    function isSectionOpen(key, enabled = true) {
+      return enabled && !state.collapsed[key];
+    }
+    function sectionShell(key, title, body, options = {}) {
+      const enabled = options.enabled !== false;
+      const action = options.action || '';
+      const open = isSectionOpen(key, enabled);
+      const actionAttr = action ? ` data-section-action="${action}"` : '';
+      const disabledAttr = enabled ? '' : ' data-section-disabled="1"';
+      return `<section class="side-section${open ? '' : ' is-collapsed'}"><button type="button" class="side-toggle" data-section-toggle="${key}"${actionAttr}${disabledAttr}><span class="panel-title">${html(title)}</span><span class="side-toggle-mark" aria-hidden="true">${open ? '−' : '+'}</span></button>${open ? `<div class="section-body">${body}</div>` : ''}</section>`;
+    }
+    function sidebarHtml() {
+      const showBvPolicy = shouldShowBvPolicy(state.active);
+      const showThirtyRulingSection = shouldShowThirtyRulingSection(state.active);
+      const showBaseSection = shouldShowBaseSection(state.active);
+      const showVisibleSection = shouldShowVisibleSection(state.active);
+      const showDepreciationSection = shouldShowDepreciationSection(state.active);
+      const showInvestmentSection = shouldShowInvestmentSection(state.active);
+      const scenarioBody = `<div class="button-grid">${[{ key: 'compare', label: 'Comparison' }, ...SCENARIOS].map((s) => `<button type="button" class="choice-btn${state.active === s.key ? ' active' : ''}" data-tab="${s.key}">${html(s.label)}</button>`).join('')}</div>`;
+      const visibleBody = `<p class="hint">Uncheck scenarios to hide them from the charts.</p>${SCENARIOS.map((s) => `<div class="visible-row"><label><input type="checkbox" data-visible="${s.key}" ${state.visible[s.key] ? 'checked' : ''}>${html(s.label)}</label><button type="button" class="only-btn" data-only="${s.key}">only</button></div>`).join('')}`;
+      const comparisonBaseBody = `<p class="hint">You can set all bases to 100k, then adjust BV, DGA salary and dividends separately.</p><div class="equal-box">${inputControl('targetBase', 'Common base', state.targetBase)}<button type="button" class="primary-btn" data-equal="1">Make bases equal</button></div>${inputControl('grossSalary', 'Employee gross salary', state.grossSalary)}${inputControl('zzpProfit', 'ZZP profit before tax', state.zzpProfit)}${inputControl('bvProfit', 'BV profit before DGA salary', state.bvProfit)}<p class="note">Employer Zvw for employees is not included in personal effective tax rate because it is an employer cost on top of salary.</p>`;
+      const individualBaseBody = {
+        employee: `${inputControl('grossSalary', 'Employee gross salary', state.grossSalary)}<p class="note">The same amount is used for the regular employee scenario and the employee with 30% ruling.</p>`,
+        zzp: `${inputControl('zzpProfit', 'ZZP profit before tax', state.zzpProfit)}<p class="hint">Profit before Box 1, Zvw and entrepreneur deductions.</p>`,
+        starter: `${inputControl('zzpProfit', 'ZZP starter profit before tax', state.zzpProfit)}<p class="hint">Profit before Box 1, Zvw, entrepreneur deductions and starter deductions.</p>`,
+        bv: `${inputControl('bvProfit', 'BV profit before DGA salary', state.bvProfit)}<p class="hint">DGA salary and dividend payout are configured below in BV extraction policy.</p>`
+      };
+      const baseBody = state.active === 'compare' ? comparisonBaseBody : (individualBaseBody[state.active] || comparisonBaseBody);
+      const baseTitle = state.active === 'compare' ? 'Comparison bases' : 'Calculation base';
+      const thirtyRulingBody = `<label class="visible-row" style="margin:0 0 10px"><span>Show employee with 30% ruling</span><input type="checkbox" data-checkbox="useThirtyRuling" ${state.useThirtyRuling ? 'checked' : ''}></label><label class="visible-row" style="margin:0 0 10px"><span>Reduced under-30 master criterion</span><input type="checkbox" data-checkbox="useThirtyRulingUnder30Master" ${state.useThirtyRulingUnder30Master ? 'checked' : ''}></label><p class="hint">In 2026 the salary norm is €48,013, or €36,497 for employees under 30 with a Dutch academic master/equivalent. The model does not check the decision, 150 km rule, duration or other eligibility conditions.</p>`;
+      const depreciationSection = showDepreciationSection
+        ? `<div style="margin-top:14px">${inputControl('depreciationRate', 'ZZP starter depreciation', state.depreciationRate, 100, 1, '%')}<p class="hint">For regular ZZP and BV, depreciation remains 20%. This slider controls only accelerated depreciation for ZZP starter.</p></div>`
+        : '';
+      const greenInvestmentSection = `<div class="accordion"><button type="button" class="accordion-head" data-green-toggle="1"><span>Energy or environmental investment</span><span>${state.showGreenInvestment ? '−' : '+'}</span></button>${state.showGreenInvestment ? `<div class="accordion-body"><p class="hint">EIA/MIA apply only if the asset is listed in official schemes. Leave “standard” by default.</p><div class="button-grid three">${toggleButton(state.specialRegime === 'none', 'standard', 'data-special="none"')}${toggleButton(state.specialRegime === 'eia', 'EIA', 'data-special="eia"')}${toggleButton(state.specialRegime === 'mia', 'MIA', 'data-special="mia"')}</div>${state.specialRegime === 'mia' ? `<div class="button-grid three" style="margin-top:8px">${['I','II','III'].map((c) => toggleButton(state.miaCategory === c, 'cat. ' + c, `data-mia="${c}"`)).join('')}</div>` : ''}</div>` : ''}</div>`;
+      const investmentBody = `${inputControl('investment', 'Investments in assets', state.investment, INVESTMENT_MAX)}<label class="visible-row" style="margin:0 0 14px"><span>Apply KIA</span><input type="checkbox" data-checkbox="useKia" ${state.useKia ? 'checked' : ''}></label>${greenInvestmentSection}${depreciationSection}`;
+      const bvPolicyBody = `${inputControl('dgaSalary', 'DGA salary', state.dgaSalary, DGA_SALARY_MAX)}${inputControl('dividendPayout', 'Dividend payout after VPB', state.dividendPayout, 100, 5, '%')}<p class="note">Zvw on DGA salary is calculated as a personal Zvw contribution. The employer option is hidden to keep the interface simple.</p><div class="warning">Indicative gebruikelijk loon: ${euro.format(TAX.dgaSalary)} in ${TAX_YEAR}.</div>`;
+      return `<aside class="sidebar">
+        ${sectionShell('scenario', 'Scenario', scenarioBody)}
+        ${showThirtyRulingSection ? sectionShell('ruling', '30% ruling', thirtyRulingBody) : ''}
+        ${showVisibleSection ? sectionShell('visible', 'Show in comparison', visibleBody, { action: 'compare' }) : ''}
+        ${sectionShell('bases', baseTitle, baseBody, { enabled: showBaseSection })}
+        ${showInvestmentSection ? sectionShell('investment', 'Investments and deductions', investmentBody, { action: 'compare' }) : ''}
+        ${showBvPolicy ? sectionShell('bv', 'BV extraction policy', bvPolicyBody, { action: 'bv' }) : ''}
+      </aside>`;
+    }
+    function methodHtml(sanity) {
+      return `<section class="method"><h3>Methodology and limitations</h3><p>This is an indicative model. It does not include mortgage deductions, pension, car benefit-in-kind, fiscal partner effects, Box 3, loss carry-forwards, VAT, sector premiums, other employer contributions or individual exceptions. For employees, employer Zvw is not included in personal effective tax rate. For the 30% ruling, the tax-free allowance is capped at 30% of gross salary, at €78,600 for a full 2026 year, and by the selected salary norm: €48,013 by default or €36,497 for under-30 master. The model does not verify the decision, 150 km rule, duration, actual extraterritorial costs, change of employer or other eligibility conditions. For ZZP, total tax includes Box 1 and Zvw for self-employed persons. For BV, the base is profit before DGA salary; Zvw on DGA salary is calculated as a personal Zvw contribution.</p></section><section class="calc-disclaimer"><p>All calculations are approximate, may contain errors and are not tax advice or a substitute for an individual consultation. To discuss the calculation and analyse your personal situation, please send a request.</p><a class="calc-disclaimer-btn" href="contact-tax-advisor-netherlands.html#contact-form">Send a request</a></section>`;
+    }
+    function render() {
+      const input = currentInput();
+      const results = buildResults(input, TAX);
+      const visibleResults = Object.fromEntries(Object.entries(results).filter(([key]) => state.visible[key] && (key !== 'employee30' || state.useThirtyRuling)));
+      const current = state.active === 'employee' && state.useThirtyRuling ? results.employee30 : (results[state.active] || results.zzp);
+      const curveMax = getDynamicCurveMax(input);
+      const curve = makeCurveRows(input, TAX, curveMax);
+      const sanity = sanityChecks();
+      const compareRows = Object.entries(visibleResults).map(([key, result]) => ({ name: META[key].label, value: Math.max(0, +(result.effectiveRate * 100).toFixed(1)), tax: money(result.totalTax), net: money(result.netCash) }));
+      const netCashRows = buildNetCashRows(visibleResults);
+      const visibleKeys = Object.keys(visibleResults);
+      window.__curveData = curve;
+      window.__curveInput = input;
+      window.__curveKeys = state.active === 'compare' ? visibleKeys : individualCurveKeys(state.active);
+      const bvWarning = results.bv.salaryCappedByProfit ? `<div class="warning">For BV, the actual DGA salary is capped by available profit: instead of ${euro.format(results.bv.requestedSalary)} it uses ${euro.format(results.bv.salary)}.</div>` : '';
+      const mainView = state.active === 'compare' ? compareView(visibleResults, compareRows, netCashRows, curve, curveMax, visibleKeys) : individualView(current, state.active, curve, curveMax, results);
+      document.getElementById('app').innerHTML = `
+        <div class="header-line"></div>
+        <header class="header"><div class="header-inner"><div class="header-left"><a class="logo-block" href="accountant-tax-advisor-netherlands.html" aria-label="Katashov Tax home"><div class="logo-text"><span class="logo-k">Katashov</span><span class="logo-t">Tax</span></div><div class="logo-sep"></div><div class="logo-sub">Tax<br>consulting</div></a><select class="lang-select" aria-label="Language" onchange="window.location.href=this.value==='en'?'effective-tax-rate-netherlands.html':'effektivnaya-nalogovaya-stavka-niderlandy.html'"><option value="ru">RU</option><option value="en" selected>EN</option></select></div><ul class="header-nav" id="navLinks"><li><a href="accountant-tax-advisor-netherlands.html">Home</a></li><li><a href="tax-accounting-services-netherlands.html">Services & pricing</a></li><li><a class="active" href="tax-tools-netherlands.html">Tools</a></li><li><a href="dutch-tax-accounting-faq.html">FAQ</a></li><li><a href="contact-tax-advisor-netherlands.html">Contact</a></li></ul><button aria-label="Menu" class="burger" id="burger"><span></span><span></span><span></span></button></div></header>
+        <section class="hero"><div class="hero-inner"><h1>Effective tax rate calculator</h1><div class="hero-kicker">Werknemer, ZZP, BV + DGA</div><p>Compare how the tax burden and net cash flow change across different employment and business structures in the Netherlands.</p></div></section>
+        <main class="main"><div class="container"><div class="back-row"><a class="back-link" href="tax-tools-netherlands.html">← Back to tools</a></div><div class="intro"><div class="eyebrow">interactive tax model</div><h2>Effective tax rate in the Netherlands</h2><p>The model shows the difference between gross salary, ZZP profit and BV profit before DGA salary. For ZZP, total tax includes Zvw for self-employed persons.</p></div><div class="layout">${sidebarHtml()}<section class="content">${basisCards()}${bvWarning}${mainView}${methodHtml(sanity)}</section></div></div></main>
+        <footer class="footer"><div class="hero-bg"></div><div class="footer-inner">
+<div class="footer-col"><h4>Details</h4><p>KvK: 98322206<br/>BTW: NL005324019B59<br/>BECON: 787474</p></div>
+<div class="footer-col"><h4>Address</h4><p>Nieuwpoortstraat 94B1,<br/>1055RZ, Amsterdam</p></div>
+<div class="footer-col"><h4>Email</h4><a href="mailto:info@katashovtax.nl">info@katashovtax.nl</a></div>
+<div class="footer-col"><h4>Phone</h4><a href="https://wa.me/31639792725">+31 6 3979 2725</a></div>
+<div class="footer-col"><h4>Social</h4><a href="https://www.instagram.com/katashovtax" target="_blank"><svg fill="none" height="14" stroke="currentColor" stroke-width="1.5" style="vertical-align:middle" width="14"><rect height="11" rx="3" width="11" x="1.5" y="1.5"></rect><circle cx="7" cy="7" r="2.5"></circle><circle cx="10.5" cy="3.5" fill="currentColor" r="0.6" stroke="none"></circle></svg> Instagram</a><a href="https://www.linkedin.com/company/katashovtax/" target="_blank"><svg fill="currentColor" height="14" style="vertical-align:middle" width="14"><path d="M3.5 5.5H2V11h1.5V5.5zm-.75-2.3a.78.78 0 1 0 0 1.56.78.78 0 0 0 0-1.56zM11.5 7.8c0-.85-.38-1.3-.98-1.3-.6 0-.87.5-.87 1.3V11H8.2V5.5h1.4v.65c.28-.5.78-.85 1.42-.85 1.15 0 1.78.78 1.78 2.2V11h-1.3V7.8z"></path></svg> LinkedIn</a></div>
+<div class="footer-copy">© 2025 Katashov Tax. All rights reserved.<br/><a href="privacy-policy.html">Privacy Policy</a>  ·  <a href="terms-and-conditions.html">Terms &amp; Conditions</a></div>
+</div></footer>
+<a aria-label="WhatsApp" class="wa-float" href="https://wa.me/31639792725?text=Hello%21%20I%27d%20like%20to%20learn%20more%20about%20your%20services%20and%20pricing." target="_blank"><svg fill="white" height="24" viewbox="0 0 24 24" width="24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"></path><path d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.113 1.519 5.845L.06 23.71a.5.5 0 0 0 .612.612l5.865-1.459A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-1.933 0-3.744-.548-5.282-1.497l-.379-.236-3.925.977.994-3.796-.26-.393A9.72 9.72 0 0 1 2.25 12c0-5.385 4.365-9.75 9.75-9.75S21.75 6.615 21.75 12s-4.365 9.75-9.75 9.75z"></path></svg></a>`;
+      attachEvents();
+    }
+    function attachEvents() {
+      const burger = document.getElementById('burger');
+      const nav = document.getElementById('navLinks');
+      if (burger && nav) {
+        burger.addEventListener('click', () => { burger.classList.toggle('active'); nav.classList.toggle('open'); });
+        nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { burger.classList.remove('active'); nav.classList.remove('open'); }));
+      }
+      document.querySelectorAll('[data-section-toggle]').forEach((el) => el.addEventListener('click', () => {
+        const key = el.dataset.sectionToggle;
+        const action = el.dataset.sectionAction;
+        const wasDisabled = el.hasAttribute('data-section-disabled');
+        if (action === 'compare') state.active = 'compare';
+        if (action === 'bv') state.active = 'bv';
+        if (action === 'starter') state.active = 'starter';
+        state.collapsed[key] = wasDisabled ? false : !state.collapsed[key];
+        state.curveHover = null;
+        render();
+      }));
+      document.querySelectorAll('[data-tab]').forEach((el) => el.addEventListener('click', () => { state.active = el.dataset.tab; state.curveHover = null; render(); }));
+      document.querySelectorAll('[data-input]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const { id, value } = updateInputState(el);
+          syncInputControl(id, value);
+        });
+        el.addEventListener('change', () => {
+          updateInputState(el);
+          render();
+        });
+      });
+      const equal = document.querySelector('[data-equal]');
+      if (equal) equal.addEventListener('click', () => { state.grossSalary = state.targetBase; state.zzpProfit = state.targetBase; state.bvProfit = state.targetBase; state.curveHover = null; render(); });
+      document.querySelectorAll('[data-visible]').forEach((el) => el.addEventListener('change', () => {
+        const key = el.dataset.visible;
+        const next = { ...state.visible, [key]: el.checked };
+        if (visibleScenarioKeys().some((visibleKey) => next[visibleKey])) state.visible = next;
+        state.active = 'compare';
+        state.curveHover = null;
+        render();
+      }));
+      document.querySelectorAll('[data-only]').forEach((el) => el.addEventListener('click', () => {
+        const key = el.dataset.only;
+        state.visible = { employee: false, employee30: false, zzp: false, starter: false, bv: false, [key]: true };
+        state.active = 'compare';
+        state.curveHover = null;
+        render();
+      }));
+      const thirty = document.querySelector('[data-checkbox="useThirtyRuling"]');
+      if (thirty) thirty.addEventListener('change', () => {
+        state.useThirtyRuling = thirty.checked;
+        if (state.useThirtyRuling) state.visible.employee30 = true;
+        if (!state.useThirtyRuling && !['employee', 'zzp', 'starter', 'bv'].some((key) => state.visible[key])) state.visible.employee = true;
+        state.curveHover = null;
+        render();
+      });
+      const under30Master = document.querySelector('[data-checkbox="useThirtyRulingUnder30Master"]');
+      if (under30Master) under30Master.addEventListener('change', () => {
+        state.useThirtyRulingUnder30Master = under30Master.checked;
+        if (state.useThirtyRuling) state.visible.employee30 = true;
+        state.curveHover = null;
+        render();
+      });
+      const kia = document.querySelector('[data-checkbox="useKia"]');
+      if (kia) kia.addEventListener('change', () => { state.useKia = kia.checked; state.curveHover = null; render(); });
+      const green = document.querySelector('[data-green-toggle]');
+      if (green) green.addEventListener('click', () => { state.showGreenInvestment = !state.showGreenInvestment; render(); });
+      const bvPolicyOpen = document.querySelector('[data-bv-policy-open]');
+      if (bvPolicyOpen) bvPolicyOpen.addEventListener('click', () => { state.active = 'bv'; state.curveHover = null; render(); });
+      const basesOpen = document.querySelector('[data-bases-open]');
+      if (basesOpen) basesOpen.addEventListener('click', () => { state.collapsed.bases = false; state.curveHover = null; render(); });
+      const visibleOpen = document.querySelector('[data-visible-open]');
+      if (visibleOpen) visibleOpen.addEventListener('click', () => { state.active = 'compare'; state.curveHover = null; render(); });
+      const depreciationOpen = document.querySelector('[data-depreciation-open]');
+      if (depreciationOpen) depreciationOpen.addEventListener('click', () => { state.active = 'starter'; state.curveHover = null; render(); });
+      const investmentOpen = document.querySelector('[data-investment-open]');
+      if (investmentOpen) investmentOpen.addEventListener('click', () => { state.active = 'compare'; state.curveHover = null; render(); });
+      document.querySelectorAll('[data-special]').forEach((el) => el.addEventListener('click', () => { state.specialRegime = el.dataset.special; state.curveHover = null; render(); }));
+      document.querySelectorAll('[data-mia]').forEach((el) => el.addEventListener('click', () => { state.miaCategory = el.dataset.mia; state.curveHover = null; render(); }));
+      document.querySelectorAll('[data-bar-hover]').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          const [rowIndex, key, value] = el.dataset.barHover.split(':');
+          const row = el.closest('.card')?.querySelectorAll('.bar-row')[Number(rowIndex)]?.querySelector('.bar-name')?.textContent || '';
+          state.barHover = row + ': ' + euro.format(Number(value));
+          render();
+        });
+      });
+      document.querySelectorAll('[data-net-hover]').forEach((el) => {
+        el.addEventListener('mouseenter', () => {
+          const [row, label, value, color] = el.dataset.netHover.split('|');
+          state.netHover = { text: row + ' · ' + label + ': ' + euro.format(Number(value)), color };
+          render();
+        });
+      });
+      document.querySelectorAll('.bar-seg').forEach((el) => el.addEventListener('mouseleave', () => { state.netHover = null; render(); }));
+      const rect = document.querySelector('[data-curve-rect]');
+      if (rect) {
+        rect.addEventListener('mousemove', (event) => {
+          const data = window.__curveData || [];
+          if (!data.length) return;
+          const svg = event.currentTarget.closest('svg');
+          const box = svg.getBoundingClientRect();
+          const w = 760;
+          const p = { l: 48, r: 16 };
+          const minX = data[0]?.income ?? 20;
+          const maxX = data[data.length - 1]?.income ?? 150;
+          const pointerX = ((event.clientX - box.left) / box.width) * w;
+          const plotWidth = w - p.l - p.r;
+          const ratio = clamp((pointerX - p.l) / Math.max(1, plotWidth), 0, 1);
+          const incomeEuro = (minX + ratio * (maxX - minX)) * 1000;
+          const smoothIncomeEuro = clamp(Math.round(incomeEuro / 100) * 100, minX * 1000, maxX * 1000);
+          state.curveHover = makeCurveHoverRow(window.__curveInput || currentInput(), smoothIncomeEuro);
+          render();
+        });
+        rect.addEventListener('mouseleave', () => { state.curveHover = null; render(); });
+      }
+    }
+    render();
+  </script>
+</body>
+</html>
